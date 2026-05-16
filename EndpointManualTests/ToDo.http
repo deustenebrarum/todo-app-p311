@@ -1,0 +1,40 @@
+@API_HostAddress = http://localhost:5004
+
+# Test GET /Todo
+GET {{API_HostAddress}}/Todo HTTP/1.1
+
+
+# Test GET /Todo/{id:guid}
+GET {{API_HostAddress}}/Todo/12345678-1234-1234-1234-1234567890ab HTTP/1.1
+
+# Test POST /Todo
+POST {{API_HostAddress}}/Todo HTTP/1.1
+Content-Type: application/json
+
+{
+    "id": "12345678-1234-1234-1234-1234567890ab",
+    "title": "Test Todo",
+    "description": "This is a test todo",
+    "statusId": "12345678-1234-1234-1234-1234567890ab",
+    "tags": [
+        "12345678-1234-1234-1234-1234567890ab",
+        "12345678-1234-1234-1234-1234567890ac"
+    ]
+}
+
+# Test PUT /Todo/{id:guid}
+PUT {{API_HostAddress}}/Todo/12345678-1234-1234-1234-1234567890ab HTTP/1.1
+Content-Type: application/json
+
+{
+    "title": "Updated Test Todo",
+    "description": "This is an updated test todo",
+    "statusId": "12345678-1234-1234-1234-1234567890ab",
+    "tags": [
+        "12345678-1234-1234-1234-1234567890ab",
+        "12345678-1234-1234-1234-1234567890ac"
+    ]
+}
+
+# Test DELETE /Todo/{id:guid}
+DELETE {{API_HostAddress}}/Todo/12345678-1234-1234-1234-1234567890ab HTTP/1.1
