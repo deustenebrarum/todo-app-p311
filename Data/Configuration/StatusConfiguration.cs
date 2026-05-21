@@ -13,10 +13,11 @@ namespace API.Data.Configuration
             builder.Property(s => s.Title)
                 .IsRequired()
                 .HasMaxLength(255);
-            builder.HasMany(s => s.ToDos)
-                .WithOne(t => t.Status)
-                .HasForeignKey(t => t.StatusId)
-                .OnDelete(DeleteBehavior.Restrict);
+            builder.HasIndex(s => new { s.UserId, s.Title }).IsUnique();
+            builder.HasOne(s => s.User)
+                .WithMany()
+                .HasForeignKey(s => s.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }   

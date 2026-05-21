@@ -13,6 +13,17 @@ namespace API.Data.Configuration
             builder.Property(t => t.Title)
                 .IsRequired()
                 .HasMaxLength(255);
+            builder.Property(t => t.Description).HasMaxLength(2000);
+            builder.Property(t => t.CreatedAt).IsRequired();
+            builder.Property(t => t.UpdatedAt).IsRequired();
+            builder.HasOne(t => t.User)
+                .WithMany()
+                .HasForeignKey(t => t.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+            builder.HasOne(t => t.Status)
+                .WithMany(s => s.ToDos)
+                .HasForeignKey(t => t.StatusId)
+                .OnDelete(DeleteBehavior.Restrict);
             builder.HasMany(t => t.Tags)
                 .WithMany(tg => tg.ToDos)
                 .UsingEntity(j => j.ToTable("ToDos_Tags"));
